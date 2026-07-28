@@ -8,8 +8,8 @@ datasource db {
 }
 
 enum SubscriptionStatus {
-  free
-  pro
+  FREE
+  PRO
 }
 
 enum LearningPathModuleStatus {
@@ -27,8 +27,9 @@ model User {
   id                  String             @id @default(cuid())
   email               String             @unique
   password_hash       String
-  subscription_status SubscriptionStatus @default(free)
+  subscription_status SubscriptionStatus @default(FREE)
   created_at          DateTime           @default(now())
+  updated_at          DateTime           @updatedAt
 
   profile       UserProfile?
   learningPaths LearningPath[]
@@ -36,17 +37,19 @@ model User {
 }
 
 model UserProfile {
-  id              String  @id @default(cuid())
-  userId          String  @unique
-  income_range    String?
-  expenses        Float?
-  debt            Float?
-  savings         Float?
-  age             Int?
-  knowledge_level String?
-  risk_tolerance  String?
-  goals           String?
-  fears           String?
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  income_range     String?
+  monthly_expenses Float?
+  total_debt       Float?
+  savings          Float?
+  age              Int?
+  knowledge_level  String?
+  risk_tolerance   String?
+  goals            String?
+  fears            String?
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

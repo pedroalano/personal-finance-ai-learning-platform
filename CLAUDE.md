@@ -49,7 +49,7 @@ Learning path generation is progressive:
 
 - Prisma schema is at `apps/api/prisma/schema.prisma`.
 - pgvector is enabled on the `Module.embedding` field for semantic RAG retrieval.
-- `User.subscription_status` defaults to `free` and is reserved for future Stripe integration — **do not remove this field**.
+- `User.subscription_status` defaults to `FREE` and is reserved for future Stripe integration — **do not remove this field**.
 - Run migrations with `npx prisma migrate dev` from `apps/api/`.
 
 ## Streaming
