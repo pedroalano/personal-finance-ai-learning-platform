@@ -169,15 +169,15 @@ npm run test --workspace=apps/web
 
 | Entity | Key fields |
 |---|---|
-| `User` | id, email, password_hash, subscription_status, created_at |
-| `UserProfile` | userId (1:1), income_range, expenses, debt, savings, age, knowledge_level, risk_tolerance, goals, fears |
+| `User` | id, email, password_hash, subscription_status, created_at, updated_at |
+| `UserProfile` | userId (1:1), income_range, monthly_expenses, total_debt, savings, age, knowledge_level, risk_tolerance, goals, fears, created_at, updated_at |
 | `Topic` | id, title, description |
 | `Module` | id, topicId, title, content, difficulty, prerequisites[], embedding (vector) |
 | `LearningPath` | id, userId, created_at |
 | `LearningPathModule` | id, learningPathId, moduleId, order, status (not_started/in_progress/completed), generated_content |
 | `ChatMessage` | id, userId, role (user/assistant), content, created_at |
 
-`subscription_status` on `User` defaults to `free` and is reserved for future Stripe integration — do not remove it.
+`subscription_status` on `User` defaults to `FREE` and is reserved for future Stripe integration — do not remove it.
 
 ## Out of Scope
 

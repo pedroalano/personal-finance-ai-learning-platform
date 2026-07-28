@@ -63,8 +63,8 @@ Pipe the LangChain stream into an `Observable<MessageEvent>`. Do not buffer the 
 
 | Entity | Key fields |
 |---|---|
-| `User` | id, email, password_hash, subscription_status, created_at |
-| `UserProfile` | userId (1:1), income_range, expenses, debt, savings, age, knowledge_level, risk_tolerance, goals (text), fears (text) |
+| `User` | id, email, password_hash, subscription_status, created_at, updated_at |
+| `UserProfile` | userId (1:1), income_range, monthly_expenses, total_debt, savings, age, knowledge_level, risk_tolerance, goals (text), fears (text), created_at, updated_at |
 | `Topic` | id, title, description |
 | `Module` | id, topicId, title, content, difficulty, prerequisites (string[]), embedding (vector) |
 | `LearningPath` | id, userId, created_at |
