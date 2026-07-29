@@ -23,6 +23,12 @@ enum ChatRole {
   assistant
 }
 
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
 model User {
   id                  String             @id @default(cuid())
   email               String             @unique
@@ -58,7 +64,10 @@ model Topic {
   id          String   @id @default(cuid())
   title       String
   description String?
-  modules     Module[]
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  modules Module[]
 }
 
 model Module {
@@ -66,11 +75,13 @@ model Module {
   topicId       String
   title         String
   content       String
-  difficulty    String
+  difficulty    Difficulty
   prerequisites String[]
   embedding     Unsupported("vector(1536)")?
+  created_at    DateTime                     @default(now())
+  updated_at    DateTime                     @updatedAt
 
-  topic               Topic               @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  topic               Topic                @relation(fields: [topicId], references: [id], onDelete: Cascade)
   learningPathModules LearningPathModule[]
 }
 
